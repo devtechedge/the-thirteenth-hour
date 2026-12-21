@@ -154,6 +154,17 @@ The suite verifies:
 - the 390x844 layout has no horizontal overflow and keeps WIND, STRIKE XIII, curtain, gas, camera, and mute controls visible;
 - keyboard Space, Enter, P, R, M, 1, 2, V, and C drive the same systems.
 
+The same six-test suite was also run against the live production alias, with the monitor treating that deployment's own host as first-party:
+
+```powershell
+$env:E2E_BASE_URL='https://the-thirteenth-hour-khaki.vercel.app'
+$env:E2E_NO_SERVER='1'
+$env:E2E_QUALITY='low'
+bun node_modules\@playwright\test\cli.js test
+```
+
+Exit code 0: `6 passed (29.4s)`, with zero console errors, zero page errors, and zero third-party requests.
+
 ## 7. Local AA-3D v2 gate approximation
 
 ```powershell
@@ -227,6 +238,8 @@ The screenshots were visually inspected for the title lockup, stage readability,
 - Vercel project: `devtechedge1/the-thirteenth-hour`, linked to `https://github.com/devtechedge/the-thirteenth-hour`.
 - Production alias: **https://the-thirteenth-hour-khaki.vercel.app**.
 - Verified with HTTP 200 on `/`, `/assets/theatre.glb`, and `/og-image.png`; page title `THE THIRTEENTH HOUR · A Clockwork Masque in Miniature`.
+- Vercel project settings were patched and read back: `ssoProtection: null`, `gitProviderOptions.createDeployments: enabled`.
+- The six-test Playwright suite passed against the production alias (`6 passed (29.4s)`).
 - The deployed app is static and has no server-side dependencies.
 
 ## 10. Known limits and deviations
@@ -236,4 +249,4 @@ The screenshots were visually inspected for the title lockup, stage readability,
 - Geometry Nodes were not used; the generator uses `bpy`, `bmesh`, curves, and standard modifiers.
 - Only Blender 5.3.1 was executed. The benchmark sandbox's Blender 4.5 was not available for a rebuild test; the runtime does not need Blender.
 - Browser QA ran in Chrome 159 on Windows ARM64 with hardware WebGL. No physical phone test or Lighthouse audit was run.
-- CI is defined in `.github/workflows/ci.yml`. Its live GitHub run status is verified after pushing.
+- CI is defined in `.github/workflows/ci.yml`. Its live GitHub run status is verified after pushing and recorded in the final handoff.
