@@ -1,7 +1,7 @@
 {
   "tool": "local AA-3D v2 gate approximation",
   "officialGate": false,
-  "checkedAtUtc": "2026-12-21T13:09:15.814Z",
+  "checkedAtUtc": "2026-12-21T13:41:09.110Z",
   "url": "http://127.0.0.1:4176/?gate=1",
   "viewport": {
     "width": 1920,
@@ -12,9 +12,9 @@
   "package": {
     "dist": "C:\\Users\\Devayan Mandal\\Documents\\GitHub\\the-thirteenth-hour\\dist-aa3d",
     "indexHtml": true,
-    "fileCount": 95,
-    "totalBytes": 13779038,
-    "totalMiB": 13.141,
+    "fileCount": 96,
+    "totalBytes": 13785528,
+    "totalMiB": 13.147,
     "under500MiB": true,
     "symlinks": 0,
     "noSymlinks": true
@@ -37,14 +37,14 @@
     "webgpuFallbackNotApplicable": true
   },
   "metrics": {
-    "firstFrameMs": 4586,
-    "framesAt3s": 144,
-    "framesAt13s": 621,
-    "framesBetween3And13": 477,
-    "effectiveFpsBetween3And13": 47.7,
-    "maxRafGapMs": 33.6,
-    "rafTicksAfterFirst": 620,
-    "sceneTimeAt13s": 16.312,
+    "firstFrameMs": 4724,
+    "framesAt3s": 137,
+    "framesAt13s": 580,
+    "framesBetween3And13": 443,
+    "effectiveFpsBetween3And13": 44.3,
+    "maxRafGapMs": 33.5,
+    "rafTicksAfterFirst": 579,
+    "sceneTimeAt13s": 16.314,
     "qualityAt3s": "high",
     "qualityAt13s": "high",
     "rapier": true,
@@ -53,7 +53,7 @@
       "width": 1920,
       "height": 1080,
       "meanLuminance": 27.218,
-      "luminanceStdDev": 29.588,
+      "luminanceStdDev": 29.589,
       "nonBlackFraction": 0.5783,
       "nonblank": true
     },
@@ -65,7 +65,7 @@
       "nonBlackFraction": 0.5782,
       "nonblank": true
     },
-    "requestCount": 82
+    "requestCount": 84
   },
   "errors": {
     "consoleErrors": [],

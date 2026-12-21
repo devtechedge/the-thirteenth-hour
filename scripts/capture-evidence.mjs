@@ -130,6 +130,13 @@ try {
   report.shots['07-mobile.png'].snapshot = await snap(mobile);
   report.shots['07-mobile.png'].overflow = await mobile.evaluate(() => ({ innerWidth: window.innerWidth, documentScrollWidth: document.documentElement.scrollWidth }));
   await mobile.close();
+
+  const house = await browser.newPage({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
+  await boot(house, 'house-lights');
+  await house.getByTestId('theme-button').click();
+  await house.waitForTimeout(700);
+  await capture(house, '08-house-lights.png', 'House-lights theme: warm parchment chrome over the same midnight stage.');
+  await house.close();
   await desktop.close();
 } finally {
   await browser.close();
@@ -138,4 +145,3 @@ try {
 writeFileSync(join(OUT, 'capture-report.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 console.log(JSON.stringify(report, null, 2));
 process.exitCode = report.errors.length === 0 && report.externalRequests.length === 0 ? 0 : 1;
-
