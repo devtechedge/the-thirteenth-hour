@@ -259,6 +259,7 @@ test('keyboard shortcuts wind, toggle the curtain, start, pause, mute, and chang
   await expect.poll(async () => (await snap(page)).curtainOpen).toBe(true);
   await page.keyboard.press('Enter');
   await expect.poll(async () => (await snap(page)).playing).toBe(true);
+  await expect.poll(async () => (await snap(page)).performanceTime).toBeGreaterThan(0.05);
   await page.keyboard.press('p');
   await expect.poll(async () => (await snap(page)).paused).toBe(true);
   await page.keyboard.press('p');
@@ -275,6 +276,26 @@ test('keyboard shortcuts wind, toggle the curtain, start, pause, mute, and chang
   await expect.poll(async () => (await snap(page)).cameraPreset).toBe('audience');
   await page.keyboard.press('r');
   await expect.poll(async () => (await snap(page)).performanceTime).toBeLessThan(1);
+  expect(mon.errors).toEqual([]);
+  expect(mon.external).toEqual([]);
+});
+
+test('house lights theme toggles before paint, persists across reload and returns to midnight', async ({ page }) => {
+  const mon = await boot(page);
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'midnight');
+  await page.getByTestId('theme-button').click();
+  await expect(html).toHaveAttribute('data-theme', 'house');
+  await expect(page.getByTestId('theme-button')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.localStorage.getItem('thirteenth-theme'))).toBe('house');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => (window as unknown as { __THEATRE__?: { ready?: boolean } }).__THEATRE__?.ready === true, null, {
+    timeout: 60_000,
+  });
+  await expect(html).toHaveAttribute('data-theme', 'house');
+  await page.getByTestId('theme-button').click();
+  await expect(html).toHaveAttribute('data-theme', 'midnight');
+  expect(await page.evaluate(() => window.localStorage.getItem('thirteenth-theme'))).toBe('midnight');
   expect(mon.errors).toEqual([]);
   expect(mon.external).toEqual([]);
 });
