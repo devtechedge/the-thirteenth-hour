@@ -249,4 +249,4 @@ The screenshots were visually inspected for the title lockup, stage readability,
 - Geometry Nodes were not used; the generator uses `bpy`, `bmesh`, curves, and standard modifiers.
 - Only Blender 5.3.1 was executed. The benchmark sandbox's Blender 4.5 was not available for a rebuild test; the runtime does not need Blender.
 - Browser QA ran in Chrome 159 on Windows ARM64 with hardware WebGL. No physical phone test or Lighthouse audit was run.
-- CI is defined in `.github/workflows/ci.yml`. Its live GitHub run status is verified after pushing and recorded in the final handoff.
+- CI is defined in `.github/workflows/ci.yml`. It runs typecheck, unit tests, both builds, and the three core browser tests (live boot, Act III/Rapier, mobile layout). The full six-test browser suite is run against the local build and the production alias. The software-WebGL GitHub runner is much slower than hardware WebGL, which is why the CI browser subset is narrower.

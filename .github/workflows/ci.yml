@@ -40,8 +40,8 @@ jobs:
       - name: Install Playwright Chromium
         run: bunx playwright install chromium --with-deps
 
-      - name: Browser smoke tests
-        run: bun node_modules/@playwright/test/cli.js test
+      - name: Core browser smoke tests
+        run: bun node_modules/@playwright/test/cli.js test --grep "boots into|Act III raises|mobile 390x844"
         env:
           E2E_QUALITY: low
 
