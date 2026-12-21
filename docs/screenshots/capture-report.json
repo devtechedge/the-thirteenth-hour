@@ -1,0 +1,360 @@
+{
+  "capturedAtUtc": "2026-12-21T13:07:31.456Z",
+  "baseUrl": "http://127.0.0.1:4175",
+  "softwareWebGL": false,
+  "shots": {
+    "01-the-thirteenth-hour.png": {
+      "note": "Opening tableau, curtain closed, before any gesture.",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1586299,
+      "meanLuminance": 27.6,
+      "luminanceStdDev": 33.8,
+      "snapshot": {
+        "energy": 35,
+        "energyRatio": 0.35,
+        "windingAngleDeg": 0,
+        "windingTurnFraction": 0,
+        "camshaftAngle": 0,
+        "tick": 0,
+        "playing": false,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 0,
+        "actIndex": 0,
+        "actTitle": "The Meridian",
+        "inFinale": false,
+        "actorState": "dormant",
+        "curtainOpen": false,
+        "curtainDraw": 0,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "audience",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": false,
+        "frames": 77,
+        "audioUnlocked": false,
+        "fps": 0,
+        "camera": {
+          "position": [
+            2.7499999999999987,
+            2.500000000000001,
+            7.75
+          ],
+          "target": [
+            0,
+            1.65,
+            -0.02
+          ],
+          "fov": 34
+        }
+      },
+      "woundTo": {
+        "energy": 95,
+        "windingAngleDeg": 2177
+      }
+    },
+    "02-act-i-the-meridian.png": {
+      "note": "Act I, The Meridian: live performance from the Audience vantage.",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1621848,
+      "meanLuminance": 30.29,
+      "luminanceStdDev": 38.17,
+      "snapshot": {
+        "energy": 90.3616666666637,
+        "energyRatio": 0.903616666666637,
+        "windingAngleDeg": 2177,
+        "windingTurnFraction": 0.04722222222222222,
+        "camshaftAngle": 1.324704902263694,
+        "tick": 16,
+        "playing": true,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 4.216666666666666,
+        "actIndex": 0,
+        "actTitle": "The Meridian",
+        "inFinale": false,
+        "actorState": "perform",
+        "curtainOpen": true,
+        "curtainDraw": 1,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "audience",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": false,
+        "frames": 757,
+        "audioUnlocked": true,
+        "fps": 50,
+        "camera": {
+          "position": [
+            2.7499999999999987,
+            2.500000000000001,
+            7.75
+          ],
+          "target": [
+            0,
+            1.65,
+            -0.02
+          ],
+          "fov": 34
+        }
+      }
+    },
+    "03-the-footlights.png": {
+      "note": "Footlights vantage: frosted globes, velvet and the automata.",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1689478,
+      "meanLuminance": 63.47,
+      "luminanceStdDev": 48.24,
+      "snapshot": {
+        "energy": 87.94166666666214,
+        "energyRatio": 0.8794166666666214,
+        "windingAngleDeg": 2177,
+        "windingTurnFraction": 0.04722222222222222,
+        "camshaftAngle": 2.015855286053463,
+        "tick": 25,
+        "playing": true,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 6.416666666666775,
+        "actIndex": 0,
+        "actTitle": "The Meridian",
+        "inFinale": false,
+        "actorState": "perform",
+        "curtainOpen": true,
+        "curtainDraw": 1,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "footlights",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": false,
+        "frames": 866,
+        "audioUnlocked": true,
+        "fps": 44,
+        "camera": {
+          "position": [
+            -0.7500000000000003,
+            1.42,
+            2.5400000000000005
+          ],
+          "target": [
+            0.020000000000000004,
+            1.64,
+            -0.18000000000000005
+          ],
+          "fov": 38
+        }
+      }
+    },
+    "04-the-moth-and-the-moon.png": {
+      "note": "Moth macro vantage: silk wings, glass thorax and the Moon.",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1505655,
+      "meanLuminance": 71.33,
+      "luminanceStdDev": 50.28,
+      "snapshot": {
+        "energy": 85.42999999999387,
+        "energyRatio": 0.8542999999999387,
+        "windingAngleDeg": 2177,
+        "windingTurnFraction": 0.04722222222222222,
+        "camshaftAngle": 2.7331856086230877,
+        "tick": 34,
+        "playing": true,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 8.700000000000147,
+        "actIndex": 0,
+        "actTitle": "The Meridian",
+        "inFinale": false,
+        "actorState": "perform",
+        "curtainOpen": true,
+        "curtainDraw": 1,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "moth",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": false,
+        "frames": 989,
+        "audioUnlocked": true,
+        "fps": 54.20054200541983,
+        "camera": {
+          "position": [
+            0.36000000000000015,
+            1.9400000000000028,
+            1.620000000000002
+          ],
+          "target": [
+            0.2486470969106922,
+            1.8130979132648184,
+            0.07459242668560614
+          ],
+          "fov": 36
+        }
+      }
+    },
+    "05-the-mechanism.png": {
+      "note": "Mechanism vantage: mainspring, winding key and going train.",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1803845,
+      "meanLuminance": 38.71,
+      "luminanceStdDev": 33.35,
+      "snapshot": {
+        "energy": 83.11999999999239,
+        "energyRatio": 0.8311999999999239,
+        "windingAngleDeg": 2177,
+        "windingTurnFraction": 0.04722222222222222,
+        "camshaftAngle": 3.392920065876903,
+        "tick": 43,
+        "playing": true,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 10.800000000000027,
+        "actIndex": 0,
+        "actTitle": "The Meridian",
+        "inFinale": false,
+        "actorState": "perform",
+        "curtainOpen": true,
+        "curtainDraw": 1,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "mechanism",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": false,
+        "frames": 1097,
+        "audioUnlocked": true,
+        "fps": 48,
+        "camera": {
+          "position": [
+            1.6499999999999997,
+            1.0600000000000003,
+            2.25
+          ],
+          "target": [
+            0.1,
+            0.82,
+            0.37
+          ],
+          "fov": 35
+        }
+      }
+    },
+    "06-act-iii-the-release.png": {
+      "note": "Act III, The Release: Moon risen, hatch open, Rapier star counters spilled.",
+      "width": 1600,
+      "height": 1000,
+      "bytes": 1613577,
+      "meanLuminance": 29.54,
+      "luminanceStdDev": 37,
+      "snapshot": {
+        "energy": 66.51916666664842,
+        "energyRatio": 0.6651916666664842,
+        "windingAngleDeg": 2177,
+        "windingTurnFraction": 0.04722222222222222,
+        "camshaftAngle": 8.13410697891925,
+        "tick": 246,
+        "playing": true,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 61.591666666665894,
+        "actIndex": 2,
+        "actTitle": "The Release",
+        "inFinale": false,
+        "actorState": "perform",
+        "curtainOpen": true,
+        "curtainDraw": 1,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "audience",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": true,
+        "frames": 1848,
+        "audioUnlocked": true,
+        "fps": 50.31933423650115,
+        "camera": {
+          "position": [
+            2.749999999999999,
+            2.4999999999999982,
+            7.749999999999993
+          ],
+          "target": [
+            0,
+            1.65,
+            -0.020000000000000018
+          ],
+          "fov": 34
+        }
+      }
+    },
+    "07-mobile.png": {
+      "note": "390x844 portrait: responsive camera and compact control rail.",
+      "width": 390,
+      "height": 844,
+      "bytes": 296425,
+      "meanLuminance": 35.48,
+      "luminanceStdDev": 41.6,
+      "snapshot": {
+        "energy": 32.01166666666707,
+        "energyRatio": 0.32011666666667066,
+        "windingAngleDeg": 0,
+        "windingTurnFraction": 0,
+        "camshaftAngle": 0.8534660042252207,
+        "tick": 10,
+        "playing": true,
+        "paused": false,
+        "frozen": false,
+        "completed": false,
+        "performanceTime": 2.7166666666666597,
+        "actIndex": 0,
+        "actTitle": "The Meridian",
+        "inFinale": false,
+        "actorState": "perform",
+        "curtainOpen": true,
+        "curtainDraw": 1,
+        "gas": 0.78,
+        "muted": false,
+        "cameraPreset": "audience",
+        "quality": "high",
+        "rapier": true,
+        "starCountersSpilled": false,
+        "frames": 292,
+        "audioUnlocked": true,
+        "fps": 0,
+        "camera": {
+          "position": [
+            2.7499999999999987,
+            2.500000000000001,
+            7.75
+          ],
+          "target": [
+            0,
+            1.65,
+            -0.02
+          ],
+          "fov": 56.96308786215917
+        }
+      },
+      "overflow": {
+        "innerWidth": 390,
+        "documentScrollWidth": 390
+      }
+    }
+  },
+  "errors": [],
+  "externalRequests": []
+}
