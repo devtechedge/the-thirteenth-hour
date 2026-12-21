@@ -25,7 +25,7 @@ _A gaslit antique clockwork puppet theatre performs one forbidden extra act at m
 
 ![The mechanism vantage](docs/screenshots/05-the-mechanism.png)
 
-More evidence: [Act III, The Release](docs/screenshots/06-act-iii-the-release.png) and [390x844 mobile](docs/screenshots/07-mobile.png).
+More evidence: [Act III, The Release](docs/screenshots/06-act-iii-the-release.png), [390x844 mobile](docs/screenshots/07-mobile.png), and the [house-lights chrome theme](docs/screenshots/08-house-lights.png).
 
 ## What it is
 
@@ -58,6 +58,7 @@ The Thirteenth Hour is a single intricate mechanical puppet theatre, not a viewe
 | **Audience / Footlights / Mechanism / Moth**, or `1`-`4`, or `V` | Eased camera vantages. Drag to orbit, wheel or pinch to zoom, right-drag to pan. |
 | Click an actor, Moon, mainspring, gear, or the footlights | Opens a field note. `Escape` closes it. |
 | **Sound on / off**, or `M` | Mutes or restores the Web Audio score and mechanical sounds. Audio begins only after a gesture. |
+| **House lights / Midnight** | Switches the interface chrome between the midnight palette and warm parchment, saved in local storage and applied before first paint. The miniature stage keeps its midnight art direction. |
 
 Every listed control is wired to live scene state. The mobile rail keeps the same controls at 390 px with no horizontal overflow.
 
@@ -141,10 +142,10 @@ The published AA-3D v2 methodology ([Artificial Analysis](https://artificialanal
 
 Local approximate gate result, recorded in [docs/qa/aa3d-local-gate.json](docs/qa/aa3d-local-gate.json):
 
-- Package: **13.141 MiB**, 95 files, zero symlinks, under the 500 MiB limit.
-- First frame: **4.586 s** on this machine.
-- Frames between 3 and 13 seconds after first frame: **477** (47.7 fps average), exceeding the 100-frame requirement.
-- Maximum gap after first frame: **33.6 ms**, below 5 seconds.
+- Package: **13.147 MiB**, 96 files, zero symlinks, under the 500 MiB limit.
+- First frame: **4.724 s** on this machine.
+- Frames between 3 and 13 seconds after first frame: **443** (44.3 fps average), exceeding the 100-frame requirement.
+- Maximum gap after first frame: **33.5 ms**, below 5 seconds.
 - Canvas nonblank at 3 s and 13 s: both checked with real PNG pixel analysis.
 - Console errors, page errors, failed requests, outside requests: **0**.
 - Quality stayed at **High** throughout the measured window on this machine.

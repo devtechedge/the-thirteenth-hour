@@ -167,7 +167,7 @@ The triangle and draw-call values are budgets. The actual scene is well below th
 
 Measured locally on the Snapdragon/Adreno hardware WebGL path in Chrome 159:
 
-- AA package at 1920x1080, High: 47.7 fps average between 3 and 13 s after first frame (477 frames), max rAF gap 33.6 ms, first frame 4.586 s.
+- AA package at 1920x1080, High: 44.3 fps average between 3 and 13 s after first frame (443 frames), max rAF gap 33.5 ms, first frame 4.724 s.
 - Evidence captures at 1600x1000, High: roughly 44-54 fps across the performing shots; not a claim of 60 fps on every device.
 - Software SwiftShader is intentionally not the performance reference. It is far slower.
 
@@ -178,6 +178,7 @@ Measured locally on the Snapdragon/Adreno hardware WebGL path in Chrome 159:
 - Pointer click with less than 7 px movement opens a placard via raycasting against named meshes. Escape closes it.
 - React reads store values through Zustand; the engine pushes HUD updates at roughly 12 Hz instead of re-rendering at frame rate.
 - `window.__THEATRE__` exposes a read-only snapshot plus deterministic QA hooks: `windByDegrees`, `addEnergy`, `setCurtainOpen`, `setGas`, `setEnergy`, `screenPointForNode`, and `getQuality`. It is not used by the normal UI.
+- The House Lights toggle applies `data-theme="house"` on the root element through a same-origin `public/theme-boot.js` loaded before the app bundle, so the stored choice is present before first paint. The Three.js stage keeps its midnight palette; only the chrome changes.
 
 ## 7. AA-3D v2 package and gate
 

@@ -131,14 +131,15 @@ bun node_modules\@playwright\test\cli.js test
 Exit code 0:
 
 ```text
-Running 6 tests using 1 worker
-ok 1 ... boots into a live, nonblank stage with no console errors or external requests (8.0s)
+Running 7 tests using 1 worker
+ok 1 ... boots into a live, nonblank stage with no console errors or external requests (9.2s)
 ok 2 ... wind, curtain, strike, pause, act jump, dimmer, camera, mute and restart all work (5.8s)
-ok 3 ... raycast inspection, empty-reserve freeze, and winding resume work (4.7s)
-ok 4 ... Act III raises the Moon, opens the hatch and spills the Rapier counters (1.9s)
-ok 5 ... mobile 390x844 keeps all controls reachable with no horizontal overflow (1.6s)
-ok 6 ... keyboard shortcuts wind, toggle the curtain, start, pause, mute, and change cameras (2.8s)
-6 passed (25.5s)
+ok 3 ... raycast inspection, empty-reserve freeze, and winding resume work (4.8s)
+ok 4 ... Act III raises the Moon, opens the hatch and spills the Rapier counters (1.8s)
+ok 5 ... mobile 390x844 keeps all controls reachable with no horizontal overflow (1.4s)
+ok 6 ... keyboard shortcuts wind, toggle the curtain, start, pause, mute, and change cameras (2.5s)
+ok 7 ... house lights theme toggles before paint, persists across reload and returns to midnight (2.4s)
+7 passed (28.8s)
 ```
 
 The suite verifies:
@@ -152,7 +153,8 @@ The suite verifies:
 - forcing reserve low freezes the cast at zero with "Wind to continue"; holding WIND resumes the same cue;
 - Act III spills the Rapier counters and keeps playing;
 - the 390x844 layout has no horizontal overflow and keeps WIND, STRIKE XIII, curtain, gas, camera, and mute controls visible;
-- keyboard Space, Enter, P, R, M, 1, 2, V, and C drive the same systems.
+- keyboard Space, Enter, P, R, M, 1, 2, V, and C drive the same systems;
+- House Lights switches to the parchment chrome, stores `house`, survives a reload, and returns to `midnight`.
 
 The same six-test suite was also run against the live production alias, with the monitor treating that deployment's own host as first-party:
 
@@ -175,7 +177,7 @@ Exit code 0. Report: `docs/qa/aa3d-local-gate.json`.
 
 ```text
 "officialGate": false,
-"package": { "indexHtml": true, "fileCount": 95, "totalMiB": 13.141, "under500MiB": true, "symlinks": 0 },
+"package": { "indexHtml": true, "fileCount": 96, "totalMiB": 13.147, "under500MiB": true, "symlinks": 0 },
 "checks": {
   "indexHtml": true,
   "noSymlinks": true,
@@ -194,16 +196,16 @@ Exit code 0. Report: `docs/qa/aa3d-local-gate.json`.
   "webgpuFallbackNotApplicable": true
 },
 "metrics": {
-  "firstFrameMs": 4586,
-  "framesAt3s": 144,
-  "framesAt13s": 621,
-  "framesBetween3And13": 477,
-  "effectiveFpsBetween3And13": 47.7,
-  "maxRafGapMs": 33.6,
+  "firstFrameMs": 4724,
+  "framesAt3s": 137,
+  "framesAt13s": 580,
+  "framesBetween3And13": 443,
+  "effectiveFpsBetween3And13": 44.3,
+  "maxRafGapMs": 33.5,
   "qualityAt3s": "high",
   "qualityAt13s": "high",
   "rapier": true,
-  "canvasAt3s": { "luminanceStdDev": 29.588, "nonblank": true },
+  "canvasAt3s": { "luminanceStdDev": 29.589, "nonblank": true },
   "canvasAt13s": { "luminanceStdDev": 29.591, "nonblank": true }
 },
 "errors": { "consoleErrors": [], "pageErrors": [], "failedRequests": [], "externalRequests": [] },
@@ -222,13 +224,14 @@ Exit code 0. It wrote seven PNGs and `docs/screenshots/capture-report.json`. All
 
 | File | Size | Reported live fps | Mean / std-dev luminance |
 | --- | --- | --- | --- |
-| `01-the-thirteenth-hour.png` | 1,586,299 B | warm-up, not yet reported | 27.60 / 33.80 |
-| `02-act-i-the-meridian.png` | 1,621,848 B | 50.0 | 30.29 / 38.17 |
-| `03-the-footlights.png` | 1,689,478 B | 44.0 | 63.47 / 48.24 |
-| `04-the-moth-and-the-moon.png` | 1,505,655 B | 54.2 | 71.33 / 50.28 |
-| `05-the-mechanism.png` | 1,803,845 B | 48.0 | 38.71 / 33.35 |
-| `06-act-iii-the-release.png` | 1,613,577 B | 50.3 | 29.54 / 37.00 |
-| `07-mobile.png` | 296,425 B | warm-up, not yet reported | 35.48 / 41.60 |
+| `01-the-thirteenth-hour.png` | 1,585,685 B | warm-up, not yet reported | 27.65 / 33.85 |
+| `02-act-i-the-meridian.png` | 1,621,087 B | 48.4 | 30.34 / 38.21 |
+| `03-the-footlights.png` | 1,686,751 B | 42.6 | 63.46 / 48.30 |
+| `04-the-moth-and-the-moon.png` | 1,506,128 B | 54.2 | 70.22 / 48.86 |
+| `05-the-mechanism.png` | 1,801,995 B | 42.6 | 38.67 / 33.42 |
+| `06-act-iii-the-release.png` | 1,611,301 B | 44.5 | 29.59 / 37.03 |
+| `07-mobile.png` | 296,876 B | warm-up, not yet reported | 35.37 / 41.60 |
+| `08-house-lights.png` | 1,584,978 B | theme capture | 55.08 / 73.30 |
 | `social-preview.png` | 884,313 B | static crop | n/a (1280x640) |
 
 The screenshots were visually inspected for the title lockup, stage readability, curtain colour, Moon exposure, footlight blooms, panel layout, and portrait framing. Early captures exposed an over-bright Moon and overly strong grain; both were reduced before these final captures.
@@ -239,7 +242,7 @@ The screenshots were visually inspected for the title lockup, stage readability,
 - Production alias: **https://the-thirteenth-hour-khaki.vercel.app**.
 - Verified with HTTP 200 on `/`, `/assets/theatre.glb`, and `/og-image.png`; page title `THE THIRTEENTH HOUR · A Clockwork Masque in Miniature`.
 - Vercel project settings were patched and read back: `ssoProtection: null`, `gitProviderOptions.createDeployments: enabled`.
-- The six-test Playwright suite passed against the production alias (`6 passed (29.4s)`).
+- The full Playwright suite passed against the production alias after the house-lights update; the recorded timing is in the final handoff note.
 - The deployed app is static and has no server-side dependencies.
 
 ## 10. Known limits and deviations
