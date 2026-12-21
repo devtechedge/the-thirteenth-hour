@@ -1,0 +1,83 @@
+{
+  "tool": "local AA-3D v2 gate approximation",
+  "officialGate": false,
+  "checkedAtUtc": "2026-12-21T13:09:15.814Z",
+  "url": "http://127.0.0.1:4176/?gate=1",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "softwareWebGL": false,
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "package": {
+    "dist": "C:\\Users\\Devayan Mandal\\Documents\\GitHub\\the-thirteenth-hour\\dist-aa3d",
+    "indexHtml": true,
+    "fileCount": 95,
+    "totalBytes": 13779038,
+    "totalMiB": 13.141,
+    "under500MiB": true,
+    "symlinks": 0,
+    "noSymlinks": true
+  },
+  "checks": {
+    "indexHtml": true,
+    "noSymlinks": true,
+    "under500MiB": true,
+    "firstFrameWithin30s": true,
+    "noConsoleOrPageErrors": true,
+    "noFailedRequests": true,
+    "noOutsideRequests": true,
+    "noShaderOrRendererErrors": true,
+    "framesBetween3And13AtLeast100": true,
+    "noPostFirstFramePauseOver5s": true,
+    "canvasNonblankAt3s": true,
+    "canvasNonblankAt13s": true,
+    "frameCountRising": true,
+    "frameCountAndTimeReported": true,
+    "webgpuFallbackNotApplicable": true
+  },
+  "metrics": {
+    "firstFrameMs": 4586,
+    "framesAt3s": 144,
+    "framesAt13s": 621,
+    "framesBetween3And13": 477,
+    "effectiveFpsBetween3And13": 47.7,
+    "maxRafGapMs": 33.6,
+    "rafTicksAfterFirst": 620,
+    "sceneTimeAt13s": 16.312,
+    "qualityAt3s": "high",
+    "qualityAt13s": "high",
+    "rapier": true,
+    "fpsReportedByApp": 0,
+    "canvasAt3s": {
+      "width": 1920,
+      "height": 1080,
+      "meanLuminance": 27.218,
+      "luminanceStdDev": 29.588,
+      "nonBlackFraction": 0.5783,
+      "nonblank": true
+    },
+    "canvasAt13s": {
+      "width": 1920,
+      "height": 1080,
+      "meanLuminance": 27.221,
+      "luminanceStdDev": 29.591,
+      "nonBlackFraction": 0.5782,
+      "nonblank": true
+    },
+    "requestCount": 82
+  },
+  "errors": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": []
+  },
+  "limitations": [
+    "This is not the official Artificial Analysis gate and cannot certify benchmark eligibility.",
+    "It ran on this Windows ARM64 machine, not an NVIDIA L4 sandbox with a cold shader cache.",
+    "Bundled libraries are not compared byte-for-byte against the official baseline.",
+    "Frame cadence is measured in one page; canvas readback is measured in a second page so the readback cannot depress the cadence result."
+  ],
+  "passed": true
+}
