@@ -93,6 +93,13 @@ input:focus-visible {
   pointer-events: auto;
 }
 
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
 .title-lockup {
   display: flex;
   align-items: flex-start;
@@ -208,7 +215,8 @@ input:focus-visible {
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
 }
 
-.sound-button {
+.sound-button,
+.theme-button {
   flex: none;
   display: flex;
   align-items: center;
@@ -227,13 +235,19 @@ input:focus-visible {
   transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
-.sound-button:hover {
+.sound-button:hover,
+.theme-button:hover {
   border-color: rgba(226, 180, 95, 0.75);
   background: rgba(16, 27, 35, 0.72);
 }
 
 .sound-button.is-muted {
   color: #a89a87;
+}
+
+.theme-button.is-house {
+  border-color: rgba(255, 205, 135, 0.72);
+  color: #ffe6bc;
 }
 
 /* ---------- Hint and field notes ---------- */
@@ -390,6 +404,39 @@ input:focus-visible {
   background: linear-gradient(180deg, rgba(10, 18, 24, 0.89), rgba(4, 9, 13, 0.95));
   box-shadow: 0 22px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 227, 173, 0.08);
   backdrop-filter: blur(20px) saturate(125%);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.control-rail:hover,
+.control-rail:focus-within,
+.placard:hover,
+.placard:focus-within {
+  scrollbar-color: rgba(200, 150, 74, 0.55) transparent;
+}
+
+.control-rail::-webkit-scrollbar,
+.placard::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.control-rail::-webkit-scrollbar-track,
+.placard::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.control-rail::-webkit-scrollbar-thumb,
+.placard::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: transparent;
+}
+
+.control-rail:hover::-webkit-scrollbar-thumb,
+.control-rail:focus-within::-webkit-scrollbar-thumb,
+.placard:hover::-webkit-scrollbar-thumb,
+.placard:focus-within::-webkit-scrollbar-thumb {
+  background: rgba(200, 150, 74, 0.55);
 }
 
 .control-rail::before,
@@ -1059,7 +1106,7 @@ input:focus-visible {
 
   .title-lockup {
     gap: 10px;
-    max-width: calc(100vw - 68px);
+    max-width: calc(100vw - 116px);
   }
 
   .title-seal {
@@ -1098,15 +1145,21 @@ input:focus-visible {
     line-height: 1.22;
   }
 
-  .sound-button {
-    width: 40px;
-    min-height: 40px;
+  .header-actions {
+    gap: 6px;
+  }
+
+  .sound-button,
+  .theme-button {
+    width: 36px;
+    min-height: 36px;
     padding: 0;
     justify-content: center;
     border-radius: 50%;
   }
 
-  .sound-button span {
+  .sound-button span,
+  .theme-button span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1297,7 +1350,7 @@ input:focus-visible {
 
 @media (max-width: 520px) {
   .title-lockup {
-    max-width: calc(100vw - 80px);
+    max-width: calc(100vw - 116px);
   }
 
   .title-seal {
@@ -1360,6 +1413,196 @@ input:focus-visible {
 
   .placard {
     bottom: 190px;
+  }
+}
+
+/* ---------- House lights (light UI theme; the miniature stage stays midnight) ---------- */
+
+html[data-theme='house'] .sound-button,
+html[data-theme='house'] .theme-button {
+  border-color: rgba(112, 73, 31, 0.42);
+  background: rgba(250, 240, 222, 0.88);
+  color: #3b2c1f;
+}
+
+html[data-theme='house'] .sound-button:hover,
+html[data-theme='house'] .theme-button:hover {
+  border-color: rgba(112, 73, 31, 0.72);
+  background: #fff8ea;
+}
+
+html[data-theme='house'] .theme-button.is-house {
+  border-color: #9b6529;
+  color: #7a4b17;
+}
+
+html[data-theme='house'] .sound-button.is-muted {
+  color: #7a6a58;
+}
+
+html[data-theme='house'] .control-rail {
+  border-color: rgba(112, 73, 31, 0.46);
+  background: linear-gradient(180deg, rgba(250, 240, 222, 0.96), rgba(237, 218, 183, 0.97));
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+html[data-theme='house'] .control-rail::before,
+html[data-theme='house'] .control-rail::after {
+  border-color: rgba(112, 73, 31, 0.68);
+}
+
+html[data-theme='house'] .rail-block + .rail-block {
+  border-left-color: rgba(112, 73, 31, 0.22);
+}
+
+html[data-theme='house'] .block-label {
+  color: #7d4e1c;
+}
+
+html[data-theme='house'] .block-label-sub,
+html[data-theme='house'] .reserve-unit,
+html[data-theme='house'] .rail-footnote,
+html[data-theme='house'] .reserve-note {
+  color: #68533e;
+}
+
+html[data-theme='house'] .reserve-note.is-urgent {
+  color: #8c2f3f;
+}
+
+html[data-theme='house'] .dial-track {
+  stroke: rgba(112, 73, 31, 0.18);
+}
+
+html[data-theme='house'] .dial-tick {
+  stroke: rgba(112, 73, 31, 0.58);
+}
+
+html[data-theme='house'] .reserve-number,
+html[data-theme='house'] .reserve-number span {
+  color: #2c2017;
+}
+
+html[data-theme='house'] .wind-button {
+  border-color: rgba(112, 73, 31, 0.6);
+  background: linear-gradient(180deg, #f1e1c5, #d8bd93);
+  color: #2c2017;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme='house'] .wind-button:hover {
+  border-color: #7d4e1c;
+  background: linear-gradient(180deg, #fff2da, #e6cda5);
+}
+
+html[data-theme='house'] .wind-button.is-needed {
+  border-color: #9c3b4b;
+  background: linear-gradient(180deg, #f6d9d0, #e8b8ac);
+  box-shadow: 0 0 0 1px rgba(156, 59, 75, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme='house'] .strike-button {
+  border-color: #643a14;
+  background: linear-gradient(180deg, #a56d2c 0%, #7d4e1d 52%, #5e3613 100%);
+  color: #fff5df;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.32), 0 5px 16px rgba(91, 55, 19, 0.25);
+}
+
+html[data-theme='house'] .control-button,
+html[data-theme='house'] .act-tab,
+html[data-theme='house'] .camera-button {
+  border-color: rgba(112, 73, 31, 0.28);
+  background: rgba(130, 87, 37, 0.055);
+  color: #392b20;
+}
+
+html[data-theme='house'] .control-button:hover,
+html[data-theme='house'] .act-tab:hover,
+html[data-theme='house'] .camera-button:hover {
+  border-color: rgba(112, 73, 31, 0.6);
+  background: rgba(130, 87, 37, 0.12);
+  color: #211711;
+}
+
+html[data-theme='house'] .control-button.is-active,
+html[data-theme='house'] .curtain-button.is-active {
+  border-color: rgba(126, 40, 55, 0.55);
+  background: rgba(126, 40, 55, 0.14);
+  color: #4d1621;
+}
+
+html[data-theme='house'] .act-tab.is-active {
+  border-color: rgba(110, 35, 49, 0.82);
+  background: linear-gradient(180deg, rgba(137, 47, 62, 0.95), rgba(95, 27, 40, 0.96));
+  color: #fff3dc;
+  box-shadow: inset 0 1px 0 rgba(255, 231, 196, 0.16);
+}
+
+html[data-theme='house'] .act-tab.is-active .act-numeral {
+  color: #ffe1a5;
+}
+
+html[data-theme='house'] .camera-button.is-active {
+  border-color: rgba(53, 88, 120, 0.55);
+  background: rgba(53, 88, 120, 0.14);
+  color: #1c354b;
+}
+
+html[data-theme='house'] .placard {
+  border-color: rgba(112, 73, 31, 0.42);
+  border-left-color: #8b5a21;
+  background: linear-gradient(135deg, rgba(250, 240, 223, 0.98), rgba(236, 217, 183, 0.97));
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.38);
+}
+
+html[data-theme='house'] .placard-eyebrow {
+  color: #87551f;
+}
+
+html[data-theme='house'] .placard h2 {
+  color: #2a1d13;
+}
+
+html[data-theme='house'] .placard-subtitle {
+  color: #795122;
+}
+
+html[data-theme='house'] .placard p {
+  color: #392a1e;
+}
+
+html[data-theme='house'] .placard-detail {
+  border-top-color: rgba(112, 73, 31, 0.24);
+  color: #624a34;
+}
+
+html[data-theme='house'] .placard-close {
+  border-color: rgba(112, 73, 31, 0.32);
+  background: rgba(112, 73, 31, 0.08);
+  color: #37281b;
+}
+
+html[data-theme='house'] .hint-toast {
+  border-color: rgba(112, 73, 31, 0.46);
+  background: rgba(250, 240, 223, 0.96);
+  color: #312318;
+  box-shadow: 0 12px 40px rgba(51, 34, 16, 0.25);
+}
+
+html[data-theme='house'] .hint-star {
+  color: #9b5f1c;
+}
+
+@media (max-width: 1120px) {
+  html[data-theme='house'] .atmosphere-block {
+    border-top-color: rgba(112, 73, 31, 0.22);
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-theme='house'] .rail-block + .rail-block,
+  html[data-theme='house'] .atmosphere-block {
+    border-top-color: rgba(112, 73, 31, 0.22);
   }
 }
 

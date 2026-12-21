@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ACTS } from '../engine/TheatreClock';
 import type { StageScene } from '../engine/StageScene';
 import { useTheatreStore } from '../state/theatreStore';
@@ -23,6 +24,21 @@ function SpeakerIcon({ muted }: { muted: boolean }) {
   );
 }
 
+function ThemeIcon({ house }: { house: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {house ? (
+        <>
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </>
+      ) : (
+        <path d="M19.4 14.4A7.7 7.7 0 0 1 9.6 4.6a7.9 7.9 0 1 0 9.8 9.8Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      )}
+    </svg>
+  );
+}
+
 export function Header({ engine }: HeaderProps) {
   const muted = useTheatreStore((state) => state.muted);
   const playing = useTheatreStore((state) => state.playing);
@@ -32,6 +48,18 @@ export function Header({ engine }: HeaderProps) {
   const actTitle = useTheatreStore((state) => state.actTitle);
   const actIndex = useTheatreStore((state) => state.actIndex);
   const performanceTime = useTheatreStore((state) => state.performanceTime);
+  const [theme, setTheme] = useState<'midnight' | 'house'>(() =>
+    document.documentElement.dataset.theme === 'house' ? 'house' : 'midnight',
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('thirteenth-theme', theme);
+    } catch {
+      // Private browsing can refuse storage; the toggle still works for this visit.
+    }
+  }, [theme]);
 
   let status = 'Dormant · awaiting the thirteenth hour';
   if (frozen) status = 'The clock has stopped · wind to continue';
@@ -62,18 +90,30 @@ export function Header({ engine }: HeaderProps) {
           ) : null}
         </div>
       </div>
-      <button
-        type="button"
-        className={`sound-button ${muted ? 'is-muted' : ''}`}
-        aria-label={muted ? 'Unmute sound' : 'Mute sound'}
-        aria-pressed={muted}
-        data-testid="mute-button"
-        onClick={() => engine?.toggleMute()}
-      >
-        <SpeakerIcon muted={muted} />
-        <span>{muted ? 'Sound off' : 'Sound on'}</span>
-      </button>
+      <div className="header-actions">
+        <button
+          type="button"
+          className={`theme-button ${theme === 'house' ? 'is-house' : ''}`}
+          aria-label={theme === 'house' ? 'Switch to midnight lights' : 'Switch to house lights'}
+          aria-pressed={theme === 'house'}
+          data-testid="theme-button"
+          onClick={() => setTheme((current) => (current === 'house' ? 'midnight' : 'house'))}
+        >
+          <ThemeIcon house={theme === 'house'} />
+          <span>{theme === 'house' ? 'Midnight' : 'House lights'}</span>
+        </button>
+        <button
+          type="button"
+          className={`sound-button ${muted ? 'is-muted' : ''}`}
+          aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+          aria-pressed={muted}
+          data-testid="mute-button"
+          onClick={() => engine?.toggleMute()}
+        >
+          <SpeakerIcon muted={muted} />
+          <span>{muted ? 'Sound off' : 'Sound on'}</span>
+        </button>
+      </div>
     </header>
   );
 }
-
