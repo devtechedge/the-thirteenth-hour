@@ -156,7 +156,7 @@ The suite verifies:
 - keyboard Space, Enter, P, R, M, 1, 2, V, and C drive the same systems;
 - House Lights switches to the parchment chrome, stores `house`, survives a reload, and returns to `midnight`.
 
-The same six-test suite was also run against the live production alias, with the monitor treating that deployment's own host as first-party:
+The same seven-test suite was also run against the live production alias, with the monitor treating that deployment's own host as first-party:
 
 ```powershell
 $env:E2E_BASE_URL='https://the-thirteenth-hour-khaki.vercel.app'
@@ -165,7 +165,7 @@ $env:E2E_QUALITY='low'
 bun node_modules\@playwright\test\cli.js test
 ```
 
-Exit code 0: `6 passed (29.4s)`, with zero console errors, zero page errors, and zero third-party requests.
+Exit code 0: `7 passed (32.4s)`, with zero console errors, zero page errors, and zero third-party requests.
 
 ## 7. Local AA-3D v2 gate approximation
 
@@ -242,7 +242,7 @@ The screenshots were visually inspected for the title lockup, stage readability,
 - Production alias: **https://the-thirteenth-hour-khaki.vercel.app**.
 - Verified with HTTP 200 on `/`, `/assets/theatre.glb`, and `/og-image.png`; page title `THE THIRTEENTH HOUR · A Clockwork Masque in Miniature`.
 - Vercel project settings were patched and read back: `ssoProtection: null`, `gitProviderOptions.createDeployments: enabled`.
-- The full Playwright suite passed against the production alias after the house-lights update; the recorded timing is in the final handoff note.
+- The full seven-test Playwright suite passed against the production alias (`7 passed (32.4s)`), including the House Lights persistence test under the live CSP.
 - The deployed app is static and has no server-side dependencies.
 
 ## 10. Known limits and deviations
@@ -252,4 +252,4 @@ The screenshots were visually inspected for the title lockup, stage readability,
 - Geometry Nodes were not used; the generator uses `bpy`, `bmesh`, curves, and standard modifiers.
 - Only Blender 5.3.1 was executed. The benchmark sandbox's Blender 4.5 was not available for a rebuild test; the runtime does not need Blender.
 - Browser QA ran in Chrome 159 on Windows ARM64 with hardware WebGL. No physical phone test or Lighthouse audit was run.
-- CI is defined in `.github/workflows/ci.yml`. It runs typecheck, unit tests, both builds, and the three core browser tests (live boot, Act III/Rapier, mobile layout). The full six-test browser suite is run against the local build and the production alias. The software-WebGL GitHub runner is much slower than hardware WebGL, which is why the CI browser subset is narrower.
+- CI is defined in `.github/workflows/ci.yml`. It runs typecheck, unit tests, both builds, and the three core browser tests (live boot, Act III/Rapier, mobile layout). The full seven-test browser suite is run against the local build and the production alias. The software-WebGL GitHub runner is much slower than hardware WebGL, which is why the CI browser subset is narrower.
