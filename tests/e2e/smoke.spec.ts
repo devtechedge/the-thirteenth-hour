@@ -31,6 +31,7 @@ const QUALITY = process.env.E2E_QUALITY ?? 'low';
 function monitor(page: Page) {
   const errors: string[] = [];
   const external: string[] = [];
+  const ownHost = new URL(process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4175').hostname;
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(`console: ${msg.text()}`);
   });
@@ -39,7 +40,7 @@ function monitor(page: Page) {
   page.on('request', (request) => {
     if (!/^https?:/i.test(request.url())) return;
     const host = new URL(request.url()).hostname;
-    if (host !== '127.0.0.1' && host !== 'localhost') external.push(request.url());
+    if (host !== '127.0.0.1' && host !== 'localhost' && host !== ownHost) external.push(request.url());
   });
   return { errors, external };
 }
